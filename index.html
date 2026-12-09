@@ -1008,6 +1008,43 @@
     }
     .creation-card:hover .card-link { gap: 12px; }
     .card-link-arrow { font-size: 15px; }
+
+    /* Featured creation: full-width row, screenshot beside the text */
+    .creation-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      border-color: rgba(255,107,0,0.28);
+      background: linear-gradient(135deg, rgba(255,107,0,0.06), rgba(255,255,255,0.02) 55%);
+    }
+    .creation-card.featured .card-shot { height: auto; min-height: 340px; }
+    .creation-card.featured .card-body {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .creation-card.featured .card-name { font-size: 28px; margin-bottom: 14px; }
+    .creation-card.featured .card-desc { font-size: 15px; margin-bottom: 26px; }
+    .featured-tag {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 5px 12px;
+      border: 1px solid rgba(255,107,0,0.4);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+    @media (max-width: 760px) {
+      .creation-card.featured { grid-template-columns: 1fr; }
+      .creation-card.featured .card-shot { min-height: 0; height: 220px; }
+      .creation-card.featured .card-body { padding: 26px; }
+      .creation-card.featured .card-name { font-size: 22px; }
+    }
     .coming-badge {
       display: inline-flex;
       align-items: center;
@@ -2037,6 +2074,18 @@
 
     <div class="creations-grid">
 
+      <a class="creation-card featured spot fade-up" href="https://datacleaning-site.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <div class="card-shot">
+          <img src="assets/screenshots/datacleaning.webp" alt="Datacleaning" loading="lazy" decoding="async">
+        </div>
+        <div class="card-body">
+          <span class="featured-tag" data-key="featured_tag">Latest creation</span>
+          <div class="card-name">Datacleaning</div>
+          <p class="card-desc" data-key="c0_desc">A data quality platform for customer and supplier master data: free file diagnostic right in the browser, a data model set up for you, and a turnkey app where teams fix SIRET and VAT numbers, duplicates and out-of-list values before the file goes back into the ERP.</p>
+          <span class="card-link" data-key="explore">Explore <span class="card-link-arrow">→</span></span>
+        </div>
+      </a>
+
       <a class="creation-card spot fade-up" href="https://iatrition-86290b74.base44.app/" target="_blank" rel="noopener noreferrer">
         <div class="card-shot">
           <img src="assets/screenshots/questionnaire-ia.webp" alt="AI Maturity" loading="lazy" decoding="async">
@@ -2323,6 +2372,8 @@ const i18n = {
     creations_title: "My Creations",
     creations_strong: "I turn your ideas into reality.",
     creations_sub: "Try my creations below.",
+    featured_tag: "Latest creation",
+    c0_desc: "A data quality platform for customer and supplier master data: free file diagnostic right in the browser, a data model set up for you, and a turnkey app where teams fix SIRET and VAT numbers, duplicates and out-of-list values before the file goes back into the ERP.",
     c1_desc: "An AI questionnaire to evaluate your company's AI maturity level in minutes and get personalized recommendations.",
     c2_desc: "Scan and analyze any work of art with AI, like having a museum curator in your pocket.",
     c3_desc: "Real-time vendor migration tracking for SAP FI, built for the Kering international program.",
@@ -2439,6 +2490,8 @@ const i18n = {
     creations_title: "Mes Réalisations",
     creations_strong: "Je fais de vos idées une réalité.",
     creations_sub: "Testez mes réalisations ci-dessous.",
+    featured_tag: "Dernière création",
+    c0_desc: "Plateforme de qualité des données clients et fournisseurs : diagnostic gratuit du fichier directement dans le navigateur, modèle de données mis en place pour vous, et application clés en main où les équipes corrigent SIRET, numéros de TVA, doublons et valeurs hors liste avant de réinjecter le fichier dans l'ERP.",
     c1_desc: "Un questionnaire IA pour évaluer la maturité IA de votre entreprise en quelques minutes.",
     c2_desc: "Scannez et analysez n'importe quelle œuvre d'art avec l'IA, comme un conservateur de musée dans votre poche.",
     c3_desc: "Outil de tracking en temps réel de la migration de données SAP FI, développé pour le programme Kering.",
@@ -2555,6 +2608,8 @@ const i18n = {
     creations_title: "Le Mie Creazioni",
     creations_strong: "Trasformo le tue idee in realtà.",
     creations_sub: "Prova le mie creazioni qui sotto.",
+    featured_tag: "Ultima creazione",
+    c0_desc: "Piattaforma per la qualità dei dati clienti e fornitori: diagnosi gratuita del file direttamente nel browser, modello dati configurato per te e un'applicazione chiavi in mano dove i team correggono SIRET, partite IVA, duplicati e valori fuori elenco prima di reimportare il file nell'ERP.",
     c1_desc: "Un questionario AI per valutare la maturità AI della tua azienda in pochi minuti.",
     c2_desc: "Scansiona e analizza qualsiasi opera d'arte con l'IA, come avere un curatore museale in tasca.",
     c3_desc: "Strumento di tracking in tempo reale per la migrazione dati SAP FI, sviluppato per il programma Kering.",
